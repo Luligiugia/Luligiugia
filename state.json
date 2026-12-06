@@ -1,17 +1,4 @@
 {
-  "aab7dc34f6107e4043deb2dafd478f23": {
-    "home": "FC Fakel Voronezh",
-    "away": "FK Rostov",
-    "league": "Premier League - Russia - soccer_russia_premier_league",
-    "odd_home": 1.89,
-    "odd_away": 4.81,
-    "commence_time": "2026-12-06T11:30:00Z",
-    "timestamp": "2026-12-06T12:05:43.178409+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "a07d1c516bad77e1089d3950962abd1b": {
     "home": "Celta Fortuna",
     "away": "Mallorca",
@@ -19,7 +6,7 @@
     "odd_home": 3.95,
     "odd_away": 1.62,
     "commence_time": "2026-12-06T13:00:00Z",
-    "timestamp": "2026-12-06T12:05:43.178409+00:00",
+    "timestamp": "2026-12-06T12:10:42.352840+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
