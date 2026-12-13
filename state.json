@@ -1,17 +1,4 @@
 {
-  "b61f8676b8ef1bb916a6b49e6f6e6c1a": {
-    "home": "Mallorca",
-    "away": "Burgos CF",
-    "league": "La Liga 2 - Spain - soccer_spain_segunda_division",
-    "odd_home": 1.01,
-    "odd_away": 100.0,
-    "commence_time": "2026-12-13T17:31:00Z",
-    "timestamp": "2026-12-13T19:35:34.075364+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "57010a7edc5451a1d9ec15fc93b19ca4": {
     "home": "C\u00f3rdoba",
     "away": "CD Castell\u00f3n",
@@ -19,7 +6,7 @@
     "odd_home": 26.0,
     "odd_away": 1.0,
     "commence_time": "2026-12-13T17:33:00Z",
-    "timestamp": "2026-12-13T19:35:34.075364+00:00",
+    "timestamp": "2026-12-13T19:40:44.394177+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
@@ -32,7 +19,7 @@
     "odd_home": 1.87,
     "odd_away": 4.25,
     "commence_time": "2026-12-13T20:00:00Z",
-    "timestamp": "2026-12-13T19:35:34.075364+00:00",
+    "timestamp": "2026-12-13T19:40:44.394177+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
