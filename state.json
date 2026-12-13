@@ -1,17 +1,4 @@
 {
-  "0b4ddf306f33fb8a847d427dd07b68f0": {
-    "home": "SD Eibar",
-    "away": "Sporting Gij\u00f3n",
-    "league": "La Liga 2 - Spain - soccer_spain_segunda_division",
-    "odd_home": 12.0,
-    "odd_away": 15.0,
-    "commence_time": "2026-12-13T13:01:00Z",
-    "timestamp": "2026-12-13T15:05:36.478299+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "06ba876dba057ab1ae3570bc565b9306": {
     "home": "Granada CF",
     "away": "Girona FC",
@@ -19,7 +6,7 @@
     "odd_home": 2.63,
     "odd_away": 2.17,
     "commence_time": "2026-12-13T15:15:00Z",
-    "timestamp": "2026-12-13T15:05:36.478299+00:00",
+    "timestamp": "2026-12-13T15:10:43.959753+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
