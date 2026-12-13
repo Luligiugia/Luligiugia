@@ -1,1 +1,15 @@
-{}
+{
+  "0b4ddf306f33fb8a847d427dd07b68f0": {
+    "home": "SD Eibar",
+    "away": "Sporting Gij\u00f3n",
+    "league": "La Liga 2 - Spain - soccer_spain_segunda_division",
+    "odd_home": 1.92,
+    "odd_away": 3.9,
+    "commence_time": "2026-12-13T13:00:00Z",
+    "timestamp": "2026-12-13T12:30:59.295881+00:00",
+    "pre_alert_sent": false,
+    "alert_sent": false,
+    "last_side": null,
+    "last_alert_time": null
+  }
+}
