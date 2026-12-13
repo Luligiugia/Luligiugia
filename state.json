@@ -1,17 +1,4 @@
 {
-  "57010a7edc5451a1d9ec15fc93b19ca4": {
-    "home": "C\u00f3rdoba",
-    "away": "CD Castell\u00f3n",
-    "league": "La Liga 2 - Spain - soccer_spain_segunda_division",
-    "odd_home": 26.0,
-    "odd_away": 1.0,
-    "commence_time": "2026-12-13T17:33:00Z",
-    "timestamp": "2026-12-13T19:45:44.851272+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "c915859ca33b0fcdeab9aaf80d57dff6": {
     "home": "Real Valladolid CF",
     "away": "Tenerife",
@@ -19,7 +6,7 @@
     "odd_home": 1.87,
     "odd_away": 4.25,
     "commence_time": "2026-12-13T20:00:00Z",
-    "timestamp": "2026-12-13T19:45:44.851272+00:00",
+    "timestamp": "2026-12-13T19:50:46.409567+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
