@@ -1,17 +1,4 @@
 {
-  "455472b1d711804840b3095aa09f297c": {
-    "home": "Albacete",
-    "away": "Mallorca",
-    "league": "La Liga 2 - Spain - soccer_spain_segunda_division",
-    "odd_home": 11.0,
-    "odd_away": 11.5,
-    "commence_time": "2026-12-20T13:01:00Z",
-    "timestamp": "2026-12-20T15:05:44.042715+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "7bcc2e2904ac67074348683ae376805b": {
     "home": "Tenerife",
     "away": "Oviedo",
@@ -19,7 +6,7 @@
     "odd_home": 2.4,
     "odd_away": 3.05,
     "commence_time": "2026-12-20T15:15:00Z",
-    "timestamp": "2026-12-20T15:05:44.042715+00:00",
+    "timestamp": "2026-12-20T15:10:53.935303+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
