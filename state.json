@@ -1,17 +1,4 @@
 {
-  "a9d88281b1746b83bc9b7faa51689886": {
-    "home": "Andorra CF",
-    "away": "C\u00e1diz CF",
-    "league": "La Liga 2 - Spain - soccer_spain_segunda_division",
-    "odd_home": 1.0,
-    "odd_away": 67.0,
-    "commence_time": "2026-12-20T17:31:00Z",
-    "timestamp": "2026-12-20T19:35:38.036842+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "4ecd47d7e9602493f6177baab8226f98": {
     "home": "CD Castell\u00f3n",
     "away": "Granada CF",
@@ -19,7 +6,7 @@
     "odd_home": 1.34,
     "odd_away": 5.8,
     "commence_time": "2026-12-20T20:00:00Z",
-    "timestamp": "2026-12-20T19:35:38.036842+00:00",
+    "timestamp": "2026-12-20T19:40:49.859030+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
