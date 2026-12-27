@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Market Hunter Calcio – Venerdì Edition (Fix Timezone)
+Market Hunter Calcio – Domenica Edition (Fix Timezone + Debug)
 """
 
 import os, json, csv, logging, requests, sys
@@ -97,6 +97,14 @@ def fetch_odds():
             logging.error(f"HTTP {resp.status_code}: {resp.text}")
             return []
         data = resp.json()
+
+        # === DEBUG: capire quanti game arrivano e quali sport_key esistono ===
+        logging.info(f"API raw games: {len(data)}")
+        present_keys = sorted({g.get("sport_key") for g in data if g.get("sport_key")})
+        logging.info(f"Sport keys presenti: {present_keys}")
+        matched_keys = sorted({k for k in present_keys if k in TARGET_SPORT_KEYS})
+        logging.info(f"Sport keys che matchano TARGET: {matched_keys}")
+
         matches = []
         for game in data:
             sport_key = game.get("sport_key")
@@ -144,9 +152,7 @@ def check_crashes(state, current_matches, now):
     for m in current_matches:
         if m.get("commence_time"):
             try:
-                # kickoff è timezone-aware (UTC)
                 kickoff = datetime.fromisoformat(m["commence_time"].replace("Z", "+00:00"))
-                # Anche now è timezone-aware (UTC), quindi la sottrazione funziona
                 if (kickoff - now).total_seconds() > HOURS_BEFORE_KICKOFF * 3600:
                     continue
             except Exception as e:
@@ -298,7 +304,7 @@ if __name__ == "__main__":
         logging.info("Fuori dalla finestra di monitoraggio. Esco.")
         sys.exit(0)
 
-    logging.info("Market Hunter Calcio (Venerdì) started")
+    logging.info("Market Hunter Calcio (Domenica) started")
 
     state = load_json("state.json")
     bets = load_json("bets.json", [])
@@ -306,7 +312,6 @@ if __name__ == "__main__":
     matches = fetch_odds()
     logging.info(f"Trovate {len(matches)} partite nei campionati target")
 
-    # FIX: now è timezone-aware (UTC) per combaciare con kickoff
     now = datetime.now(timezone.utc)
     alerts, new_state = check_crashes(state, matches, now)
 
