@@ -20,37 +20,44 @@ HOURS_BEFORE_KICKOFF = 2
 AMBIGUOUS_MINUTES = 30
 
 TARGET_SPORT_KEYS = [
-    # Leghe storiche
+    # === LEGHE MINORI / SECONDE DIVISIONI ATTIVE ORA (dicembre) ===
+    "soccer_italy_serie_b",
+    "soccer_germany_bundesliga2",
+    "soccer_germany_liga3",
+    "soccer_france_ligue_two",
+    "soccer_spain_segunda_division",
+    "soccer_england_league1",
+    "soccer_england_league2",
+    "soccer_efl_champ",
+    "soccer_australia_aleague",
+
+    # === LEGHE MEDIO-MINORI / STORICAMENTE UTILI ===
+    "soccer_saudi_arabia_pro_league",
+    "soccer_belgium_first_div",
+    "soccer_spl",
+    "soccer_switzerland_superleague",
+    "soccer_austria_bundesliga",
+    "soccer_turkey_super_league",
+    "soccer_portugal_primeira_liga",
+    "soccer_netherlands_eredivisie",
+
+    # === COPPE ===
+    "soccer_germany_dfb_pokal",
+    "soccer_fa_cup",
+    "soccer_england_efl_cup",
+
+    # === LEGHE IN PAUSA INVERNALE (torneranno attive in primavera) ===
     "soccer_sweden_allsvenskan",
     "soccer_sweden_superettan",
     "soccer_norway_eliteserien",
     "soccer_denmark_superliga",
     "soccer_finland_veikkausliiga",
-    "soccer_saudi_arabia_pro_league",
-    "soccer_spain_segunda_division",
+    "soccer_league_of_ireland",
+    "soccer_poland_ekstraklasa",
     "soccer_russia_premier_league",
     "soccer_argentina_primera_division",
     "soccer_brazil_campeonato",
-    "soccer_league_of_ireland",
-    "soccer_germany_dfb_pokal",
-    # Nuove leghe candidate
-    "soccer_italy_serie_c",
-    "soccer_italy_serie_d",
-    "soccer_italy_primavera_1",
-    "soccer_germany_2_bundesliga",
-    "soccer_germany_regionalliga",
-    "soccer_france_ligue_2",
-    "soccer_france_national",
-    "soccer_england_national_league",
-    "soccer_spain_segunda_division_b",
-    "soccer_portugal_segunda_liga",
-    "soccer_turkey_1_lig",
-    "soccer_greece_super_league_2",
-    "soccer_argentina_primera_nacional",
-    "soccer_brazil_serie_b",
-    "soccer_chile_primera_b",
 ]
-
 def is_monitoring_window():
     now = datetime.now(timezone.utc)
     if now.weekday() != 6:   # 4=Venerdì, 5=Sabato, 6=Domenica
