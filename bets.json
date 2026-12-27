@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "fixture_id": "0d2f647dc5341d3308dfff76d331634f",
+    "home_team": "Virtus Entella",
+    "away_team": "Benevento",
+    "predicted_winner": "Virtus Entella",
+    "odd_at_crash": 1.67,
+    "crash_percent": 42.01,
+    "timestamp": "2026-12-27T14:15:45.797713+00:00",
+    "result": "pending",
+    "tipo": "definitive",
+    "ambiguous": false
+  }
+]
