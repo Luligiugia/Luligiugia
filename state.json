@@ -1,17 +1,4 @@
 {
-  "8e03f0fcdadeb3b84faedaf069b4bad5": {
-    "home": "Gent",
-    "away": "Royal Antwerp",
-    "league": "Belgium First Div - soccer_belgium_first_div",
-    "odd_home": 1.0,
-    "odd_away": 100.0,
-    "commence_time": "2026-12-27T17:32:00Z",
-    "timestamp": "2026-12-27T19:35:36.742842+00:00",
-    "pre_alert_sent": false,
-    "alert_sent": false,
-    "last_side": null,
-    "last_alert_time": null
-  },
   "2ee851b5ebd78b657ea5a33c4b05dfdc": {
     "home": "KV Mechelen",
     "away": "SV Zulte-Waregem",
@@ -19,7 +6,7 @@
     "odd_home": 1.38,
     "odd_away": 10.5,
     "commence_time": "2026-12-27T18:15:00Z",
-    "timestamp": "2026-12-27T19:35:36.742842+00:00",
+    "timestamp": "2026-12-27T19:40:42.499147+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
@@ -32,7 +19,7 @@
     "odd_home": 1.4,
     "odd_away": 8.6,
     "commence_time": "2026-12-27T18:32:00Z",
-    "timestamp": "2026-12-27T19:35:36.742842+00:00",
+    "timestamp": "2026-12-27T19:40:42.499147+00:00",
     "pre_alert_sent": false,
     "alert_sent": false,
     "last_side": null,
