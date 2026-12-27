@@ -1,159 +1,164 @@
 #!/usr/bin/env python3
 """
-Recupera i risultati tramite API-Football, li inserisce nel CSV e invia il report.
+Controllo esiti tramite The Odds API /scores.
+Interroga solo le sport_key con puntate pending nel CSV.
+Pensato per il check del lunedì 06:00 UTC (repo Domenica): daysFrom=3.
 """
 
-import os, json, csv, logging, requests, unicodedata
-from datetime import date, timedelta
+import os, csv, logging, requests
+from datetime import datetime, timezone
 
-API_FOOTBALL_KEY = os.environ["API_FOOTBALL_KEY"]
+API_KEY = os.environ["API_KEY"]
 TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
 TELEGRAM_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+CSV_FILE = "bets_log.csv"
+DAYS_FROM = 3   # copre venerdì/sabato/domenica con check il lunedì
 
 def send_telegram(text):
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     try:
-        resp = requests.post(url, json={"chat_id": TELEGRAM_CHAT_ID, "text": text}, timeout=10)
-        if resp.status_code != 200:
-            logging.error(f"TELEGRAM ERROR {resp.status_code}")
+        r = requests.post(url, json={
+            "chat_id": TELEGRAM_CHAT_ID,
+            "text": text,
+            "parse_mode": "Markdown"
+        }, timeout=10)
+        if r.status_code != 200:
+            logging.error(f"Telegram HTTP {r.status_code}: {r.text[:200]}")
     except Exception as e:
-        logging.error(f"TELEGRAM EXCEPTION: {e}")
+        logging.error(f"Telegram exception: {e}")
 
-def normalize_name(name):
-    """Rimuove accenti e caratteri speciali per facilitare il matching."""
-    if not name: return ""
-    name = unicodedata.normalize('NFKD', name).encode('ASCII', 'ignore').decode('utf-8')
-    return name.lower().replace(" ", "").replace("-", "").replace(".", "").strip()
+def read_csv():
+    if not os.path.isfile(CSV_FILE):
+        return []
+    with open(CSV_FILE, "r", newline="", encoding="utf-8") as f:
+        return list(csv.reader(f))
 
-def get_results_last_days():
-    headers = {"x-apisports-key": API_FOOTBALL_KEY, "x-apisports-host": "v3.football.api-sports.io"}
-    url = "https://v3.football.api-sports.io/fixtures"
-    results = {}
-    
-    # Cerchiamo i risultati da oggi fino a 3 giorni fa
-    for delta in range(0, 4):
-        target_date = (date.today() - timedelta(days=delta)).strftime("%Y-%m-%d")
-        try:
-            resp = requests.get(url, headers=headers, params={"date": target_date}, timeout=15)
-            
-            # NUOVO: Logga l'errore HTTP se la richiesta fallisce
-            if resp.status_code != 200:
-                logging.error(f"HTTP Error {resp.status_code} per {target_date}: {resp.text}")
-                continue
-                
-            data = resp.json()
-            
-            # NUOVO: Logga eventuali errori restituiti nel JSON (es. chiave errata, limiti)
-            if data.get("errors"):
-                logging.error(f"API-Football Error per {target_date}: {data['errors']}")
-                continue
-                
-            for match in data.get("response", []):
-                goals = match["goals"]
-                if goals["home"] is None or goals["away"] is None:
-                    continue
-                
-                home_team = normalize_name(match["teams"]["home"]["name"])
-                away_team = normalize_name(match["teams"]["away"]["name"])
-                hs = goals["home"]
-                aws = goals["away"]
-                
-                if hs > aws: winner = "HOME"
-                elif aws > hs: winner = "AWAY"
-                else: winner = "DRAW"
-                
-                # Chiave univoca: "squadracasa_squadraospite"
-                key = f"{home_team}_{away_team}"
-                results[key] = {"winner": winner, "score": f"{hs}-{aws}"}
-        except Exception as e:
-            logging.error(f"Errore fetch {target_date}: {e}")
-            
-    return results
+def extract_sport_key(campionato_field):
+    """'Serie B - Italy - soccer_italy_serie_b' -> 'soccer_italy_serie_b'"""
+    if not campionato_field:
+        return None
+    parts = campionato_field.rsplit(" - ", 1)
+    return parts[-1].strip() if len(parts) == 2 else None
 
-def update_csv(results):
-    filename = "bets_log.csv"
-    if not os.path.isfile(filename):
-        logging.info("File CSV non trovato.")
-        return 0, 0, 0
-
-    with open(filename, "r", newline="", encoding='utf-8') as f:
-        rows = list(csv.reader(f))
-        
-    if not rows: return 0, 0, 0
-
-    header = rows[0]
+def call_scores(sport_key):
+    url = f"https://api.the-odds-api.com/v4/sports/{sport_key}/scores/"
+    params = {"apiKey": API_KEY, "daysFrom": DAYS_FROM}
     try:
-        idx_home = header.index("Squadra casa")
-        idx_away = header.index("Squadra ospite")
-        idx_pred = header.index("Pronostico")
-        idx_score = header.index("Risultato reale")
-        idx_esito = header.index("Esito")
-    except ValueError:
-        logging.error("Colonne non trovate nel CSV.")
-        return 0, 0, 0
-
-    updated_count = 0
-    won = 0
-    lost = 0
-
-    # Scorriamo il CSV (saltando l'intestazione)
-    for i in range(1, len(rows)):
-        row = rows[i]
-        
-        # Se l'esito è già compilato, saltiamo (non sovrascriviamo)
-        if row[idx_esito] != "":
-            if row[idx_esito] == "won": won += 1
-            elif row[idx_esito] == "lost": lost += 1
-            continue
-
-        # Normalizziamo i nomi presi dal CSV per cercarli nei risultati
-        home_norm = normalize_name(row[idx_home])
-        away_norm = normalize_name(row[idx_away])
-        key = f"{home_norm}_{away_norm}"
-
-        if key in results:
-            info = results[key]
-            row[idx_score] = info["score"]
-            
-            if info["winner"] == "DRAW":
-                row[idx_esito] = "lost"
-                lost += 1
+        r = requests.get(url, params=params, timeout=15)
+        if r.status_code != 200:
+            logging.warning(f"{sport_key}: HTTP {r.status_code} - {r.text[:200]}")
+            return {}
+        data = r.json()
+        results = {}
+        for g in data:
+            if not g.get("completed"):
+                continue
+            scores = g.get("scores") or []
+            if len(scores) < 2:
+                continue
+            home = g["home_team"]
+            away = g["away_team"]
+            hs = next((int(s["score"]) for s in scores if s["name"] == home), None)
+            aws = next((int(s["score"]) for s in scores if s["name"] == away), None)
+            if hs is None or aws is None:
+                continue
+            if hs > aws:
+                winner = home
+            elif aws > hs:
+                winner = away
             else:
-                pred_norm = normalize_name(row[idx_pred])
-                actual_winner_name = home_norm if info["winner"] == "HOME" else away_norm
-                
-                if pred_norm == actual_winner_name:
-                    row[idx_esito] = "won"
-                    won += 1
-                else:
-                    row[idx_esito] = "lost"
-                    lost += 1
-            updated_count += 1
-
-    if updated_count > 0:
-        with open(filename, "w", newline="", encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerows(rows)
-
-    return won, lost, updated_count
+                winner = "DRAW"
+            results[g["id"]] = {"winner": winner, "score": f"{hs}-{aws}"}
+        return results
+    except Exception as e:
+        logging.error(f"{sport_key}: {e}")
+        return {}
 
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    logging.info("Avvio controllo risultati...")
-    
-    results = get_results_last_days()
-    logging.info(f"Risultati scaricati da API-Football: {len(results)}")
+    logging.info("Avvio controllo esiti (The Odds API /scores)...")
 
-    won, lost, updated = update_csv(results)
-    
+    rows = read_csv()
+    if not rows:
+        logging.info("bets_log.csv assente o vuoto: 0 chiamate API, esco.")
+        return
+
+    header = rows[0]
+    try:
+        idx_id    = header.index("fixture_id")
+        idx_camp  = header.index("Campionato")
+        idx_score = header.index("Risultato reale")
+        idx_esito = header.index("Esito")
+        idx_pred  = header.index("Pronostico")
+        idx_home  = header.index("Squadra casa")
+        idx_away  = header.index("Squadra ospite")
+    except ValueError as e:
+        logging.error(f"Colonna mancante nel CSV: {e}")
+        return
+
+    pending_rows = []
+    pending_keys = set()
+    for i in range(1, len(rows)):
+        row = rows[i]
+        if row[idx_esito] == "":
+            sk = extract_sport_key(row[idx_camp])
+            if sk:
+                pending_keys.add(sk)
+                pending_rows.append(row)
+
+    if not pending_rows:
+        logging.info("Nessuna puntata pending: 0 chiamate API, esco.")
+        return
+
+    logging.info(f"Sport keys da interrogare ({len(pending_keys)}): {sorted(pending_keys)}")
+
+    results_by_id = {}
+    for sk in sorted(pending_keys):
+        res = call_scores(sk)
+        logging.info(f"{sk}: {len(res)} esiti completati")
+        results_by_id.update(res)
+
+    won = lost = updated = 0
+    details = []
+    for row in pending_rows:
+        fid = row[idx_id]
+        if fid not in results_by_id:
+            continue
+        info = results_by_id[fid]
+        row[idx_score] = info["score"]
+        pred = row[idx_pred].strip().lower()
+        actual = info["winner"].strip().lower()
+
+        if actual == "draw":
+            row[idx_esito] = "lost"
+            lost += 1
+            details.append(f"❌ {row[idx_home]} vs {row[idx_away]} → {info['score']} (pron. {row[idx_pred]})")
+        elif pred == actual:
+            row[idx_esito] = "won"
+            won += 1
+            details.append(f"✅ {row[idx_home]} vs {row[idx_away]} → {info['score']} (pron. {row[idx_pred]})")
+        else:
+            row[idx_esito] = "lost"
+            lost += 1
+            details.append(f"❌ {row[idx_home]} vs {row[idx_away]} → {info['score']} (pron. {row[idx_pred]})")
+        updated += 1
+
     if updated > 0:
+        with open(CSV_FILE, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerows(rows)
+
         total = won + lost
         acc = (won / total * 100) if total > 0 else 0
-        report = f"📊 Report Risultati Aggiornati\nNuovi aggiornamenti: {updated}\n✅ Vinti: {won}\n❌ Persi: {lost}\n📈 Accuratezza CSV: {acc:.1f}%"
-        send_telegram(report)
-        logging.info(report)
+        msg = [f"📊 *Esiti aggiornati — {datetime.now(timezone.utc).strftime('%d/%m')}*", ""]
+        msg.extend(details)
+        msg.append("")
+        msg.append(f"✅ Vinte: {won}  ❌ Perse: {lost}")
+        msg.append(f"📈 Accuratezza: {acc:.1f}%")
+        send_telegram("\n".join(msg))
+        logging.info(f"Aggiornati {updated} esiti, messaggio Telegram inviato.")
     else:
-        logging.info("Nessun nuovo risultato trovato o CSV già aggiornato.")
+        logging.info("Nessun nuovo esito trovato (partite non finite o non presenti in /scores).")
 
 if __name__ == "__main__":
     main()
