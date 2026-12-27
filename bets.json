@@ -10,5 +10,17 @@
     "result": "pending",
     "tipo": "definitive",
     "ambiguous": false
+  },
+  {
+    "fixture_id": "ef33d9bf7ff5f3c06cca2b6781dd096d",
+    "home_team": "Genk",
+    "away_team": "Lommel SK",
+    "predicted_winner": "Lommel SK",
+    "odd_at_crash": 1.48,
+    "crash_percent": 27.45,
+    "timestamp": "2026-12-27T16:40:43.616779+00:00",
+    "result": "pending",
+    "tipo": "definitive",
+    "ambiguous": false
   }
 ]
