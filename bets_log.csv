@@ -1,3 +1,3 @@
 fixture_id,Data,Ora,Tipo,Campionato,Squadra casa,Squadra ospite,Pronostico,Quota prima,Quota dopo,Calo %,Quota pareggio,Data Match (UTC),Risultato reale,Esito,Ambiguità
-0d2f647dc5341d3308dfff76d331634f,2026-12-27,14:15:45,definitive,Serie B - Italy - soccer_italy_serie_b,Virtus Entella,Benevento,Virtus Entella,2.88,1.67,42.01,3.5,2026-12-27T14:01:00Z,,,No
-ef33d9bf7ff5f3c06cca2b6781dd096d,2026-12-27,16:40:43,definitive,Belgium First Div - soccer_belgium_first_div,Genk,Lommel SK,Lommel SK,2.04,1.48,27.45,2.75,2026-12-27T15:03:00Z,,,No
+0d2f647dc5341d3308dfff76d331634f,2026-12-27,14:15:45,definitive,Serie B - Italy - soccer_italy_serie_b,Virtus Entella,Benevento,Virtus Entella,2.88,1.67,42.01,3.5,2026-12-27T14:01:00Z,1-0,won,No
+ef33d9bf7ff5f3c06cca2b6781dd096d,2026-12-27,16:40:43,definitive,Belgium First Div - soccer_belgium_first_div,Genk,Lommel SK,Lommel SK,2.04,1.48,27.45,2.75,2026-12-27T15:03:00Z,0-1,won,No
